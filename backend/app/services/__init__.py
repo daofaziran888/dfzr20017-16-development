@@ -20,6 +20,7 @@ from app.services.digital_archive import DigitalArchiveService
 from app.services.cooperation import CooperationService
 from app.services.rights import RightsService
 from app.services.annual_report import AnnualReportService
+from app.services.screening_license import ScreeningLicenseService
 
 SERVICES: dict[str, BaseModuleService] = {
     "heritage_item": HeritageItemService(),
@@ -40,6 +41,8 @@ SERVICES: dict[str, BaseModuleService] = {
     "cooperation": CooperationService(),
     "rights": RightsService(),
     "annual_report": AnnualReportService(),
+    # 可放映送审副本（screening_copy）使用专用路由 /api/screening，不挂通用资源路由。
+    "screening_license": ScreeningLicenseService(),
 }
 
 
